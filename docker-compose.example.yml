@@ -1,0 +1,13 @@
+services:
+  jellyfin-cdn-sidecar:
+    image: drabgail/jellyfin-cdn-sidecar:latest
+    environment:
+      JELLYFIN_URL: http://jellyfin:8096
+      LISTEN_PORT: 8099
+    restart: unless-stopped
+    networks:
+      - internal
+
+networks:
+  internal:
+    external: true
